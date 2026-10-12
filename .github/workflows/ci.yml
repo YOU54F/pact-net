@@ -59,6 +59,11 @@ jobs:
         run: sudo apt-get install --yes protobuf-compiler
         if: ${{ matrix.os == 'ubuntu-24.04-arm' }}
 
+      # Pre-install the plugins the tests need so that parallel test projects
+      # don't race each other auto-downloading them on first use
+      - name: Install Pact plugins
+        run: bash -c "build/install-plugins.sh"
+
       - name: Restore
         run: dotnet restore
 
